@@ -17,10 +17,10 @@
 **FlowBlock** is a **training-free** parallel decoding framework for block-wise
 diffusion language models (dLLMs). Block-wise dLLMs such as LLaDA-2.x decode
 one block at a time, which makes inter-block decoding strictly serial.
-FlowBlock observes that the token-to-token (T2T) self-correction ability of
-LLaDA-2.1 lets a downstream block start from an *informative draft* instead of
-a *finalized* predecessor — so block finality becomes a scheduling resource
-rather than a hard dependency.
+FlowBlock observes that the **token-to-token (T2T)** self-correction ability of
+LLaDA-2.1 series enable a downstream block start from an *informative draft* instead of
+a *finalized* predecessor — so **block finality becomes a scheduling resource
+rather than a hard dependency**.
 
 FlowBlock is built on two mechanisms:
 
@@ -43,9 +43,8 @@ FlowBlock is built on two mechanisms:
   latency**.
 - **Accuracy preserved or improved**: +1.3 points on average across eight
   math / code benchmarks.
-- **No training, no new checkpoint**: runs the unmodified LLaDA-2.1-mini
-  weights; compared with the training-based D2F baseline, FlowBlock is more
-  accurate and reaches up to **16× higher batched throughput**.
+- **No training, no new checkpoint**: runs the unmodified LLaDA-2.1 series
+  weights.
 
 ## 🛠️ Installation
 
@@ -68,13 +67,6 @@ pip install -r requirements.txt
 # 3) Install vLLM last — this is a separate step on purpose
 pip install vllm==0.10.2
 ```
-
-> **Note on step 3:** sglang pins `xgrammar==0.1.25` while vLLM pins
-> `xgrammar==0.1.23`, so installing them in one shot fails with
-> `ResolutionImpossible`. Installing vLLM afterwards downgrades xgrammar to
-> 0.1.23 and pip prints a dependency-conflict *warning about sglang* — this is
-> expected and safe to ignore: `xgrammar 0.1.23` is exactly the combination
-> this release was validated with.
 
 The `dinfer` package is used directly from source — the evaluation scripts set
 `PYTHONPATH` automatically, no `pip install` step is needed. Verify the setup:
@@ -182,33 +174,6 @@ improving accuracy.
 <div align="center">
   <img src="assets/fig_batch_code.png" alt="Code batched serving results" width="97%"/>
 </div>
-
-**Heterogeneous Wavefront Packing ablation** (GSM8K): per-request asynchronous
-wavefronts with dense packing reach up to **2.15×** the throughput of a
-batch-synchronous wavefront at batch size 16:
-
-<div align="center">
-  <img src="assets/fig_hwp_ablation.png" alt="HWP ablation" width="62%"/>
-</div>
-
-<details>
-<summary><b>How HWP packs asynchronous wavefronts (mechanism)</b></summary>
-<br>
-<div align="center">
-  <img src="assets/fig_hwp_new.png" alt="HWP mechanism" width="90%"/>
-</div>
-</details>
-
-<details>
-<summary><b>Sensitivity to window size W and SPAWN_TH</b></summary>
-<br>
-The GSM8K sweep below motivates the default math operating point
-<code>W=2, SPAWN_TH=0.6</code> (code tasks favor the more conservative
-<code>SPAWN_TH=0.8</code>).
-<div align="center">
-  <img src="assets/fig_spawn_threshold.png" alt="Spawn threshold sensitivity" width="72%"/>
-</div>
-</details>
 
 ## 📁 Repository Layout
 
