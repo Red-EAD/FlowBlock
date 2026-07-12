@@ -1,0 +1,20 @@
+# Install a PyTorch build matching your CUDA driver BEFORE this file, e.g.:
+#   pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128
+#
+# NOTE: vllm is intentionally NOT listed here. sglang pins xgrammar==0.1.25
+# while vllm pins xgrammar==0.1.23, so resolving both at once fails. Install
+# vllm as a separate step AFTER this file (see README); the resulting
+# combination (xgrammar 0.1.23) is the validated configuration.
+#   pip install vllm==0.10.2
+#
+# Versions below are the configuration this release was validated with.
+sglang==0.5.3.post1
+transformers==4.57.0
+accelerate==1.13.0
+datasets==4.8.5
+evaluate==0.4.6
+lm-eval==0.4.12
+math-verify==0.9.0
+sympy==1.14.0
+antlr4-python3-runtime==4.11.0
+numpy==2.2.6

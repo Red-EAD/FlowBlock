@@ -1,0 +1,66 @@
+<svg viewBox="0 0 880 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FlowBlock logo">
+  <defs>
+    <linearGradient id="fbWord" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E0453F"/>
+      <stop offset="55%" stop-color="#F0703F"/>
+      <stop offset="100%" stop-color="#FFB84D"/>
+    </linearGradient>
+    <linearGradient id="fbWave" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFB84D"/>
+      <stop offset="100%" stop-color="#E0453F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- wavefront curve sweeping through the active blocks -->
+  <path d="M 205 12 C 150 45, 165 85, 125 105 C 92 122, 92 150, 72 182"
+        fill="none" stroke="url(#fbWave)" stroke-width="5"
+        stroke-linecap="round" opacity="0.55"/>
+
+  <!-- request row 1: 3 committed, 2 active, 2 pending -->
+  <g>
+    <rect x="30"  y="25" width="30" height="30" rx="8" fill="#E0453F"/>
+    <rect x="70"  y="25" width="30" height="30" rx="8" fill="#E0453F"/>
+    <rect x="110" y="25" width="30" height="30" rx="8" fill="#E0453F"/>
+    <rect x="150" y="25" width="30" height="30" rx="8" fill="#FFB84D"/>
+    <rect x="190" y="25" width="30" height="30" rx="8" fill="#FFB84D" opacity="0.55"/>
+    <rect x="230" y="25" width="30" height="30" rx="8" fill="none" stroke="#9AA7B4" stroke-width="2" opacity="0.55"/>
+    <rect x="270" y="25" width="30" height="30" rx="8" fill="none" stroke="#9AA7B4" stroke-width="2" opacity="0.35"/>
+    <circle cx="245" cy="40" r="3.5" fill="#9AA7B4" opacity="0.55"/>
+    <circle cx="285" cy="40" r="3.5" fill="#9AA7B4" opacity="0.35"/>
+  </g>
+
+  <!-- request row 2: 2 committed, 2 active, 3 pending -->
+  <g>
+    <rect x="30"  y="75" width="30" height="30" rx="8" fill="#E0453F"/>
+    <rect x="70"  y="75" width="30" height="30" rx="8" fill="#E0453F"/>
+    <rect x="110" y="75" width="30" height="30" rx="8" fill="#FFB84D"/>
+    <rect x="150" y="75" width="30" height="30" rx="8" fill="#FFB84D" opacity="0.55"/>
+    <rect x="190" y="75" width="30" height="30" rx="8" fill="none" stroke="#9AA7B4" stroke-width="2" opacity="0.55"/>
+    <rect x="230" y="75" width="30" height="30" rx="8" fill="none" stroke="#9AA7B4" stroke-width="2" opacity="0.35"/>
+    <rect x="270" y="75" width="30" height="30" rx="8" fill="none" stroke="#9AA7B4" stroke-width="2" opacity="0.25"/>
+    <circle cx="205" cy="90" r="3.5" fill="#9AA7B4" opacity="0.55"/>
+    <circle cx="245" cy="90" r="3.5" fill="#9AA7B4" opacity="0.35"/>
+    <circle cx="285" cy="90" r="3.5" fill="#9AA7B4" opacity="0.25"/>
+  </g>
+
+  <!-- request row 3: 1 committed, 2 active, 4 pending -->
+  <g>
+    <rect x="30"  y="125" width="30" height="30" rx="8" fill="#E0453F"/>
+    <rect x="70"  y="125" width="30" height="30" rx="8" fill="#FFB84D"/>
+    <rect x="110" y="125" width="30" height="30" rx="8" fill="#FFB84D" opacity="0.55"/>
+    <rect x="150" y="125" width="30" height="30" rx="8" fill="none" stroke="#9AA7B4" stroke-width="2" opacity="0.55"/>
+    <rect x="190" y="125" width="30" height="30" rx="8" fill="none" stroke="#9AA7B4" stroke-width="2" opacity="0.35"/>
+    <rect x="230" y="125" width="30" height="30" rx="8" fill="none" stroke="#9AA7B4" stroke-width="2" opacity="0.25"/>
+    <rect x="270" y="125" width="30" height="30" rx="8" fill="none" stroke="#9AA7B4" stroke-width="2" opacity="0.18"/>
+    <circle cx="165" cy="140" r="3.5" fill="#9AA7B4" opacity="0.55"/>
+    <circle cx="205" cy="140" r="3.5" fill="#9AA7B4" opacity="0.35"/>
+    <circle cx="245" cy="140" r="3.5" fill="#9AA7B4" opacity="0.25"/>
+    <circle cx="285" cy="140" r="3.5" fill="#9AA7B4" opacity="0.18"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="345" y="102" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="64" font-weight="800" fill="url(#fbWord)" letter-spacing="1">FlowBlock</text>
+  <text x="349" y="142" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="19" font-weight="500" fill="#8B98A9" letter-spacing="0.3" textLength="440" lengthAdjust="spacingAndGlyphs">Wavefront-parallel decoding for diffusion LLMs</text>
+</svg>
