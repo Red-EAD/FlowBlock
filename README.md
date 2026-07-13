@@ -163,6 +163,93 @@ Under the paper settings (block length 32), FlowBlock consistently dominates
 the serial baselines in the throughput–latency plane while matching or
 improving accuracy.
 
+### Single-request decoding (batch size 1)
+
+Main results at batch size 1 on a single 80 GB GPU (block length 32,
+generation length 2048; FlowBlock uses `W=2` with per-task spawn thresholds).
+Best value per benchmark in **bold**.
+
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2" align="left" style="text-align:left;">Benchmark</th>
+      <th colspan="4" align="center" style="text-align:center;">LLaDA-2.0</th>
+      <th colspan="4" align="center" style="text-align:center;">LLaDA-2.1</th>
+      <th colspan="4" align="center" style="text-align:center;"><b>FlowBlock</b></th>
+    </tr>
+    <tr>
+      <th align="center" style="text-align:center;">Acc</th><th align="center" style="text-align:center;">TPF</th><th align="center" style="text-align:center;">TPS</th><th align="center" style="text-align:center;">Lat</th>
+      <th align="center" style="text-align:center;">Acc</th><th align="center" style="text-align:center;">TPF</th><th align="center" style="text-align:center;">TPS</th><th align="center" style="text-align:center;">Lat</th>
+      <th align="center" style="text-align:center;">Acc</th><th align="center" style="text-align:center;">TPF</th><th align="center" style="text-align:center;">TPS</th><th align="center" style="text-align:center;">Lat</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">GSM8K</td>
+      <td align="center" style="text-align:center;">92.49</td><td align="center" style="text-align:center;">2.04</td><td align="center" style="text-align:center;">82.6</td><td align="center" style="text-align:center;">4.17</td>
+      <td align="center" style="text-align:center;">92.49</td><td align="center" style="text-align:center;">4.46</td><td align="center" style="text-align:center;">176.6</td><td align="center" style="text-align:center;">2.05</td>
+      <td align="center" style="text-align:center;"><b>92.65</b></td><td align="center" style="text-align:center;"><b>6.73</b></td><td align="center" style="text-align:center;"><b>254.2</b></td><td align="center" style="text-align:center;"><b>1.34</b></td>
+    </tr>
+    <tr>
+      <td align="left">MATH500</td>
+      <td align="center" style="text-align:center;">73.40</td><td align="center" style="text-align:center;">2.59</td><td align="center" style="text-align:center;">104.6</td><td align="center" style="text-align:center;">11.25</td>
+      <td align="center" style="text-align:center;"><b>77.00</b></td><td align="center" style="text-align:center;">5.34</td><td align="center" style="text-align:center;">211.7</td><td align="center" style="text-align:center;">5.40</td>
+      <td align="center" style="text-align:center;">76.20</td><td align="center" style="text-align:center;"><b>8.86</b></td><td align="center" style="text-align:center;"><b>332.1</b></td><td align="center" style="text-align:center;"><b>3.44</b></td>
+    </tr>
+    <tr>
+      <td align="left">Minerva-Algebra</td>
+      <td align="center" style="text-align:center;">91.24</td><td align="center" style="text-align:center;">3.00</td><td align="center" style="text-align:center;">120.9</td><td align="center" style="text-align:center;">6.50</td>
+      <td align="center" style="text-align:center;"><b>93.60</b></td><td align="center" style="text-align:center;">6.29</td><td align="center" style="text-align:center;">247.6</td><td align="center" style="text-align:center;">2.87</td>
+      <td align="center" style="text-align:center;">93.51</td><td align="center" style="text-align:center;"><b>10.14</b></td><td align="center" style="text-align:center;"><b>378.9</b></td><td align="center" style="text-align:center;"><b>1.81</b></td>
+    </tr>
+    <tr>
+      <td align="left" style="border-bottom:2px solid #999;">ASDIV</td>
+      <td align="center" style="text-align:center;border-bottom:2px solid #999;">92.36</td><td align="center" style="text-align:center;border-bottom:2px solid #999;">2.03</td><td align="center" style="text-align:center;border-bottom:2px solid #999;">81.9</td><td align="center" style="text-align:center;border-bottom:2px solid #999;">2.94</td>
+      <td align="center" style="text-align:center;border-bottom:2px solid #999;"><b>92.89</b></td><td align="center" style="text-align:center;border-bottom:2px solid #999;">4.43</td><td align="center" style="text-align:center;border-bottom:2px solid #999;">174.5</td><td align="center" style="text-align:center;border-bottom:2px solid #999;">1.50</td>
+      <td align="center" style="text-align:center;border-bottom:2px solid #999;">92.80</td><td align="center" style="text-align:center;border-bottom:2px solid #999;"><b>6.36</b></td><td align="center" style="text-align:center;border-bottom:2px solid #999;"><b>239.7</b></td><td align="center" style="text-align:center;border-bottom:2px solid #999;"><b>1.01</b></td>
+    </tr>
+    <tr>
+      <td align="left">HumanEval</td>
+      <td align="center" style="text-align:center;">84.76</td><td align="center" style="text-align:center;">4.37</td><td align="center" style="text-align:center;">159.6</td><td align="center" style="text-align:center;">2.16</td>
+      <td align="center" style="text-align:center;">82.93</td><td align="center" style="text-align:center;">4.93</td><td align="center" style="text-align:center;">180.1</td><td align="center" style="text-align:center;">1.79</td>
+      <td align="center" style="text-align:center;"><b>86.59</b></td><td align="center" style="text-align:center;"><b>8.41</b></td><td align="center" style="text-align:center;"><b>279.4</b></td><td align="center" style="text-align:center;"><b>1.15</b></td>
+    </tr>
+    <tr>
+      <td align="left">HumanEval+</td>
+      <td align="center" style="text-align:center;">79.27</td><td align="center" style="text-align:center;">4.37</td><td align="center" style="text-align:center;">162.5</td><td align="center" style="text-align:center;">2.13</td>
+      <td align="center" style="text-align:center;">77.44</td><td align="center" style="text-align:center;">4.93</td><td align="center" style="text-align:center;">182.8</td><td align="center" style="text-align:center;">1.76</td>
+      <td align="center" style="text-align:center;"><b>82.32</b></td><td align="center" style="text-align:center;"><b>8.41</b></td><td align="center" style="text-align:center;"><b>282.4</b></td><td align="center" style="text-align:center;"><b>1.14</b></td>
+    </tr>
+    <tr>
+      <td align="left">MBPP</td>
+      <td align="center" style="text-align:center;">79.16</td><td align="center" style="text-align:center;">2.75</td><td align="center" style="text-align:center;">105.1</td><td align="center" style="text-align:center;">2.24</td>
+      <td align="center" style="text-align:center;">82.20</td><td align="center" style="text-align:center;">3.26</td><td align="center" style="text-align:center;">124.2</td><td align="center" style="text-align:center;">2.09</td>
+      <td align="center" style="text-align:center;"><b>83.61</b></td><td align="center" style="text-align:center;"><b>4.43</b></td><td align="center" style="text-align:center;"><b>162.1</b></td><td align="center" style="text-align:center;"><b>1.53</b></td>
+    </tr>
+    <tr>
+      <td align="left" style="border-bottom:2px solid #999;">MBPP+</td>
+      <td align="center" style="text-align:center;border-bottom:2px solid #999;">84.39</td><td align="center" style="text-align:center;border-bottom:2px solid #999;">2.78</td><td align="center" style="text-align:center;border-bottom:2px solid #999;">108.7</td><td align="center" style="text-align:center;border-bottom:2px solid #999;">2.18</td>
+      <td align="center" style="text-align:center;border-bottom:2px solid #999;">87.04</td><td align="center" style="text-align:center;border-bottom:2px solid #999;">3.30</td><td align="center" style="text-align:center;border-bottom:2px solid #999;">125.8</td><td align="center" style="text-align:center;border-bottom:2px solid #999;">1.96</td>
+      <td align="center" style="text-align:center;border-bottom:2px solid #999;"><b>88.36</b></td><td align="center" style="text-align:center;border-bottom:2px solid #999;"><b>4.47</b></td><td align="center" style="text-align:center;border-bottom:2px solid #999;"><b>161.3</b></td><td align="center" style="text-align:center;border-bottom:2px solid #999;"><b>1.39</b></td>
+    </tr>
+    <tr>
+      <td align="left"><b>Average</b></td>
+      <td align="center" style="text-align:center;">84.63</td><td align="center" style="text-align:center;">2.99</td><td align="center" style="text-align:center;">115.7</td><td align="center" style="text-align:center;">4.20</td>
+      <td align="center" style="text-align:center;">85.70</td><td align="center" style="text-align:center;">4.62</td><td align="center" style="text-align:center;">177.9</td><td align="center" style="text-align:center;">2.43</td>
+      <td align="center" style="text-align:center;"><b>87.00</b></td><td align="center" style="text-align:center;"><b>7.23</b></td><td align="center" style="text-align:center;"><b>261.2</b></td><td align="center" style="text-align:center;"><b>1.60</b></td>
+    </tr>
+  </tbody>
+</table>
+
+<sub>Acc = accuracy (%) · TPF = tokens per forward pass · TPS = tokens per
+second · Lat = per-request latency (s).</sub>
+
+On average FlowBlock reaches **87.00** accuracy — 1.3 points above LLaDA-2.1
+(85.70) — while delivering **1.45× / 2.35×** the throughput of LLaDA-2.1 /
+LLaDA-2.0 (up to 1.57× / 3.17×).
+
+### Batched serving
+
 **Math benchmarks — batched serving (TPS ↑ / latency ↓ vs. batch size):**
 
 <div align="center">
