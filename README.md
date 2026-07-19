@@ -43,7 +43,7 @@ FlowBlock is built on two mechanisms:
   latency**.
 - **Accuracy preserved or improved**: +1.3 points on average across eight
   math / code benchmarks.
-- **No training, no new checkpoint**: runs the unmodified LLaDA-2.1 series
+- **No training**: runs the unmodified LLaDA-2.1 series
   weights.
 
 ## 🛠️ Installation
