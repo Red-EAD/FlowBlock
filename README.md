@@ -302,5 +302,4 @@ thanks to the authors of these projects.
 
 Released under the [Apache 2.0 License](LICENSE).
 
-The FlowBlock paper is currently under review; a citation entry will be added
-once it is public.
+**Paper**: **FlowBlock: Wavefront-Parallel Decoding for Self-Correcting Diffusion Language Models** — Bing Tian, Haikun Liu, Xiaocheng Zhong, Zhuohui Duan, Zhaokai Luo, Huayi Jin, Zhiyong Wang, Xiaofei Liao (<https://arxiv.org/abs/2607.17652>) 
